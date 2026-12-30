@@ -17,7 +17,7 @@ proof: # NIH-funded project: the grant record, not the design
   - { label: 'KSU news: NIH award', href: 'https://www.kennesaw.edu/news/stories/2022/awarded-nih-grant-to-improve-heart-surgeries-through-use-of-robots.php' }
 did:
   - I led the joint redesign on the previous iteration.
-  - I've fabricated 8 of 12 flexible joints across two builds by laser cutting and heat pressing. Four more are in progress, and I integrate each one as it's done.
+  - I've fabricated 8 of 12 flexible joints for the next hardware revision by laser cutting and heat pressing. Four more are in progress, and I integrate each one as it's done.
   - I do SolidWorks CAD for test fixtures.
   - I helped build the bench platform.
 team:
