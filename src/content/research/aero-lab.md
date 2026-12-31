@@ -26,6 +26,6 @@ posters:
     when: Fall 2025
     link: pedestrian
 ---
-We had LiDAR point clouds of drones and no way to train on them. Daniel Byers and I built a data-processing app and a labeling app. I hand-labeled 530 clusters, and we trained an early model on them. I'm a co-author on the SciTech paper that came out of the project, and Owais Ahmed presents it in January.
+We had LiDAR point clouds of drones and no way to train on them. Daniel Byers and I built a data-processing app and a labeling app. I hand-labeled 530 clusters, and we trained an early model on them. That work fed the dataset in the SciTech paper. I'm a co-author, and Owais Ahmed presents it in January.
 
-For the sensor poster I ran flights comparing LiDAR, RGB and thermal detection across drone size, altitude and range. The signals poster is a different problem: how weak can a UAV's radio link get before you can't tell which direction it's coming from? It uses random matrix theory, and it's validated on LoRa, USRP and Raspberry Pi hardware.
+For the sensor poster I helped run flights comparing LiDAR, RGB and thermal detection across drone size, altitude and range. The signals poster is a different problem: how weak can a UAV's radio link get before you can't tell which direction it's coming from? It uses random matrix theory, and it's validated on LoRa, USRP and Raspberry Pi hardware.

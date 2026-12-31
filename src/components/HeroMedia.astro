@@ -5,7 +5,9 @@ import RigInteractive from './RigInteractive.astro';
 const m = heroMedia;
 ---
 {m.type === 'schematic' ? (
-  <RigInteractive prefix="hero" figNo="fig. 01" caption={m.caption} />
+  <div data-fly="/media/intro/rig.webp /media/intro/clusters.webp /media/intro/window.webp /media/intro/drone.webp">
+    <RigInteractive prefix="hero" figNo="fig. 01" caption={m.caption} />
+  </div>
 ) : (
   <figure>
     <Media kind={m.type === 'video' ? 'video' : 'image'} src={m.src} poster={m.poster} alt={m.alt} ratio="3 / 2" eager />

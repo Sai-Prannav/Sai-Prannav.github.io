@@ -3,7 +3,7 @@ title: StockSnap
 summary: An inventory app that detects and counts items in a shelf photo with a pretrained YOLO11 model.
 context: Built at a hackathon
 date: Mar to Apr 2026
-order: 6
+order: 7
 featured: true
 kind: software
 disciplines: [Software]

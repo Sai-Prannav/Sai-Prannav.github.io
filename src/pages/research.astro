@@ -31,6 +31,7 @@ const rendered = await Promise.all(labs.map(async (l) => ({ l, Content: (await r
                   <li class="border-l-2 border-[var(--accent)] pl-3">
                     <p class="font-medium text-sm">{p.title}</p>
                     <p class="text-xs muted mt-1">{p.venue}</p>
+                    {p.caseStudy && <p class="text-sm mt-1"><a class="underline text-[var(--accent-ink)]" href={`/projects/${p.caseStudy}/`}>Read the case study</a></p>}
                     <p class="mt-2 flex flex-wrap gap-2"><span class="chip">{p.status}</span><span class="tag">{p.position}</span></p>
                   </li>
                 ))}

@@ -48,7 +48,7 @@ const projects = defineCollection({
     withheld: z.boolean().default(false), // AMIR: images withheld until publication
     withheldNote: z.object({ title: z.string(), sub: z.string(), caption: z.string() }).optional(),
     schematic: z.boolean().default(false), // use the rig schematic as the card and case-study figure
-    widgets: z.array(z.enum(['bistable', 'triage', 'stocksnap'])).default([]), // interactive sections on the case study
+    widgets: z.array(z.enum(['bistable', 'triage', 'stocksnap', 'bioheat'])).default([]), // interactive sections on the case study
     proof: z.array(proofLink).default([]), // extra proof chips; poster links come from `posters`
     badge: z.object({ n: z.number(), label: z.string() }).optional(), // count-up chip on the card
   }),
@@ -63,10 +63,10 @@ const research = defineCollection({
     period: z.string(),
     order: z.number().default(99),
     summary: z.string(),
-    caseStudy: z.string().optional(), // slug in the projects collection
+    caseStudy: z.string().optional(), // slug in the projects collection (a paper can carry its own)
     tags: z.array(z.string()).default([]),
     papers: z
-      .array(z.object({ title: z.string(), venue: z.string(), position: z.string(), status: z.string() }))
+      .array(z.object({ title: z.string(), venue: z.string(), position: z.string(), status: z.string(), caseStudy: z.string().optional() }))
       .default([]),
     posters: z
       .array(

@@ -52,7 +52,7 @@ const figNo = (p: any) => all.indexOf(p) + 2; // fig. 01 is the hero
       </div>
       <a href="/projects/" class="text-sm underline whitespace-nowrap">All work</a>
     </div>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="work-grid">
       {physical.map((p) => <ProjectCard p={p} id={p.id} fig={figNo(p)} />)}
     </div>
   </section>

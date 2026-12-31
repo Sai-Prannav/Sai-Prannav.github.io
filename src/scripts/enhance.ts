@@ -36,3 +36,29 @@ if (bar) {
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
+
+// Home hero fly-in: once per visit, inside the figure only, so the headline and links are never covered.
+const fly = document.querySelector<HTMLElement>('[data-fly]');
+const seen = () => { try { return !!sessionStorage.getItem('fly'); } catch { return true; } };
+if (fly && !reduce && !seen() && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(async (es) => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    try { sessionStorage.setItem('fly', '1'); } catch { return; }
+    const imgs = fly.dataset.fly!.split(' ').map((src, i) => { const m = new Image(); m.src = src; m.alt = ''; m.style.animationDelay = `${i * 0.48}s`; return m; });
+    // Slow connection: skip it rather than make anyone wait.
+    const ready = await Promise.race([Promise.all(imgs.map((m) => m.decode())).then(() => true, () => false), new Promise<boolean>((r) => setTimeout(() => r(false), 500))]);
+    if (!ready) return;
+    const stage = document.createElement('div');
+    stage.className = 'fly-stage';
+    stage.append(...imgs);
+    const skip = Object.assign(document.createElement('button'), { type: 'button', className: 'filter', textContent: 'Skip' });
+    const end = () => { stage.remove(); fly.classList.remove('fly'); };
+    skip.addEventListener('click', end);
+    stage.append(skip);
+    stage.addEventListener('animationend', (e) => { if (e.target === stage) end(); });
+    fly.classList.add('fly');
+    fly.append(stage);
+  }, { threshold: 0.4 });
+  io.observe(fly);
+}

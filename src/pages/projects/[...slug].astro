@@ -7,6 +7,7 @@ import Proof from '../../components/Proof.astro';
 import RigInteractive from '../../components/RigInteractive.astro';
 import BistableSnap from '../../components/BistableSnap.astro';
 import TriageSim from '../../components/TriageSim.astro';
+import BioheatSim from '../../components/BioheatSim.astro';
 import StockSnapViewer from '../../components/StockSnapViewer.astro';
 import { links, linkLabels } from '../../config';
 
@@ -25,6 +26,7 @@ const lead = (i: number) => i === 0 && figs.length > 1 && figs.length % 2 === 1;
 const widgetMeta = {
   bistable: ['Why the drive snaps', 'The fish robot is driven by a bistable "hair-clip" mechanism: two stable shapes with an energy barrier between them. Drag the strip past the barrier and it snaps.'],
   triage: ['Try the rules', "HeartBridge's real thresholds, ported to the browser. Move the sliders and the tier and its reasons update, the same way the nurse dashboard does."],
+  bioheat: ['Heat a tumor', 'Raise the blood flow and the tumor stays cooler under the same heating. That difference is what the models learn to read.'],
   stocksnap: ['Drag to reveal the detections', 'Left of the handle is the raw shelf photo. Right of it is the YOLO11 output, drawn by the app.'],
 } as const;
 ---
@@ -92,6 +94,7 @@ const widgetMeta = {
         <div class="mt-4 max-w-4xl">
           {w === 'bistable' && <BistableSnap prefix="cs-bi" />}
           {w === 'triage' && <TriageSim />}
+          {w === 'bioheat' && <BioheatSim />}
           {w === 'stocksnap' && <StockSnapViewer />}
         </div>
       </section>

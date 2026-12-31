@@ -3,11 +3,11 @@ title: Window heat loss and infrared thermography
 summary: A framework for assessing window heat loss with infrared images. Accepted to TFEC 2027.
 context: Gurupatham Lab, KSU
 date: Sep 2026 to present
-order: 4
+order: 5
 featured: true
 kind: research
 disciplines: [Research, Software]
-role: Helped develop and test the algorithms.
+role: Helped develop the heat-loss estimate and the proposed image workflow.
 status: Accepted, TFEC 2027
 stack: [Infrared thermography, Heat transfer, Machine learning]
 card:
@@ -20,7 +20,8 @@ proof:
 figures:
   - { kind: image, ratio: '1600 / 614', src: /media/tfec/tfec-fig1-full-with-caption.webp, alt: 'Figure 1 as printed in the paper: two FLIR thermal views of a window, with the paper''s caption', caption: 'Fig. 1 as printed in the paper, with its own caption. Representative exterior FLIR screenshots, used for qualitative interpretation only. TFEC 2027 paper (preliminary framework).' }
 did:
-  - I helped develop the algorithms and test them.
+  - I helped develop the heat-loss estimate, which checks how much the answer moves when the assumed U-value changes.
+  - I helped plan the image-segmentation workflow the paper proposes.
 team:
   - Kinza Molvi and Dr. Gurupatham are the other two authors. I'm a co-author, 2nd of 3.
 specs:

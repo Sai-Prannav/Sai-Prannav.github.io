@@ -3,7 +3,7 @@ title: HeartBridge
 summary: A Telegram agent that checks in on heart-failure patients after discharge, with a nurse dashboard.
 context: Built at HackGT 13 (Georgia Tech)
 date: Fall 2026
-order: 5
+order: 6
 featured: true
 kind: software
 disciplines: [Software]

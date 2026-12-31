@@ -18,12 +18,12 @@ card:
   caption: 'Left, a flight-test photo (cropped, color-graded). Right, a thermal frame with the detector''s "aircraft 0.75" box, from the poster "Evaluation of LiDAR, RGB, and Thermal Sensors for UAV Detection" (KSU Undergraduate Symposium, Spring 2026). The thermal frame is cropped and scaled only. I''m a co-author.'
 proof: [] # SciTech: add the public program listing here once it exists
 did:
-  - I built the data-processing and labeling apps for the raw LiDAR data with Daniel Byers. The commits are on his account.
+  - I built the data-processing and labeling apps for the raw LiDAR data with Daniel Byers.
   - I hand-labeled 530 LiDAR clusters, an early dataset (307 drone, 223 not).
-  - Daniel and I trained a small neural net on those labels.
-  - I ran the flight experiments for the sensor poster, comparing LiDAR, RGB and thermal sensing across drone size, altitude and range.
+  - Daniel and I trained a small neural net on those labels. That work fed the paper's dataset.
+  - I helped run the flight tests for the sensor poster, comparing LiDAR, RGB and thermal sensing across drone size, altitude and range.
 team:
-  - Other authors ran the wider project.
+  - Flight tests were a team effort, and other authors ran the wider project.
   - Owais Ahmed is the presenting author.
 specs:
   - { k: Task, v: 'Detecting and tracking intruder UAVs' }
@@ -45,11 +45,11 @@ A LiDAR records a point cloud: thousands of dots in space, with nothing to say w
 
 It started off manual and hard, so Daniel Byers and I built features to help whoever was labeling. The tool groups nearby points into clusters and draws a box around each one. It puts the camera image, the infrared image and the point cloud side by side, which makes it much easier to tell what you're looking at. Then we made it work from the keyboard, because clicking through every cluster is slow.
 
-I hand-labeled 530 clusters, and Daniel and I trained a small neural net on them. That was an early set and an early model. The paper's LiDAR results come from a much larger dataset and a different classifier.
+I hand-labeled 530 clusters, and Daniel and I trained a small neural net on them. That was an early set and an early model. The work fed into the paper's dataset, which grew to be much larger, and the paper uses a different classifier for its LiDAR results.
 
 ## Flying in a messy place
 
-We flew a lot of drones, and it was hard to find a clean place to do it. So the recordings have trees and wildlife in them. I think that made the data better than if we'd collected it in a perfect, controlled spot.
+As a team we flew a lot of drones, and it was hard to find a clean place to do it. So the recordings have trees and wildlife in them. I think that made the data better than if we'd collected it in a perfect, controlled spot.
 
 ## Where it stands
 

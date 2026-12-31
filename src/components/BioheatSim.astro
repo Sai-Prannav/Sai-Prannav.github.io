@@ -1,0 +1,56 @@
+---
+// Slider version of the bioheat model behind the TFEC 2027 paper. Physics lives in src/lib/bioheat.ts.
+import { solve } from '../lib/bioheat';
+const X = (i: number) => 46 + i * 5, Y = (t: number) => 226 - (t - 37) * 28;
+const line = (c: number[]) => c.map((t, i) => `${X(i).toFixed(1)},${Y(t).toFixed(1)}`).join(' ');
+const start = { radiusMm: 10, perfusion: 0.005, heatKw: 50 };
+const now = solve(start).center;
+---
+<figure data-bio>
+  <div class="tri-form">
+    <div class="tri-grid">
+      <div class="tri-in">
+        <div data-needjs hidden>
+          <label class="tri-sl"><span class="mono">Blood flow in the tumor</span><output data-out="perfusion">0.005 /s</output>
+            <input type="range" name="perfusion" aria-label="Blood flow in the tumor, per second" min="0.001" max="0.02" step="0.001" value="0.005" /></label>
+          <label class="tri-sl"><span class="mono">Tumor radius</span><output data-out="radiusMm">10 mm</output>
+            <input type="range" name="radiusMm" aria-label="Tumor radius in millimeters" min="5" max="25" step="1" value="10" /></label>
+          <label class="tri-sl"><span class="mono">Heating power</span><output data-out="heatKw">50 kW/m³</output>
+            <input type="range" name="heatKw" aria-label="Heating power in kilowatts per cubic meter" min="20" max="100" step="5" value="50" /></label>
+        </div>
+        <p class="mono">Center after 5 minutes</p>
+        <p class="font-display text-4xl font-bold text-[var(--steel)]" aria-live="polite" data-out="temp">{now.at(-1)!.toFixed(1)} °C</p>
+        <p class="tri-note">The paper runs this backwards: it's given the temperatures and has to work out the blood flow.</p>
+      </div>
+      <svg viewBox="0 0 360 260" role="img" aria-label="Tumor center temperature over five minutes of heating. More blood flow keeps the curve lower." class="bi-svg">
+        {[37, 39, 41, 43].map((t) => (<><path d={`M46 ${Y(t)}H346`} class="bi-axis" /><text x="40" y={Y(t) + 3} class="bi-lab" text-anchor="end">{t}°C</text></>))}
+        {[0, 1, 2, 3, 4, 5].map((m) => <text x={X(m * 12)} y="244" class="bi-lab" text-anchor="middle">{m}</text>)}
+        <text x="196" y="258" class="bi-lab" text-anchor="middle">minutes</text>
+        <polyline data-el="lo" points={line(solve({ ...start, perfusion: 0.001 }).center)} class="bi-ghost" style="stroke:var(--steel)" />
+        <polyline data-el="hi" points={line(solve({ ...start, perfusion: 0.02 }).center)} class="bi-ghost" style="stroke:var(--steel)" />
+        <polyline data-el="now" points={line(now)} class="bi-curve" style="stroke:var(--accent);stroke-width:3" />
+      </svg>
+    </div>
+  </div>
+  <figcaption class="figcap">Dashed lines: the least and most blood flow in the paper's range. A simplified browser version of the model, not medical advice.</figcaption>
+</figure>
+
+<script>
+  import { solve } from '../lib/bioheat';
+  const line = (c: number[]) => c.map((t, i) => `${(46 + i * 5).toFixed(1)},${(226 - (t - 37) * 28).toFixed(1)}`).join(' ');
+  document.querySelectorAll<HTMLElement>('[data-bio]').forEach((root) => {
+    root.querySelector<HTMLElement>('[data-needjs]')!.hidden = false;
+    const val = (n: string) => Number(root.querySelector<HTMLInputElement>(`[name="${n}"]`)!.value);
+    const out = (n: string, t: string) => { root.querySelector(`[data-out="${n}"]`)!.textContent = t; };
+    const draw = (n: string, c: number[]) => root.querySelector(`[data-el="${n}"]`)!.setAttribute('points', line(c));
+    const update = () => {
+      const c = { perfusion: val('perfusion'), radiusMm: val('radiusMm'), heatKw: val('heatKw') };
+      const { center } = solve(c);
+      out('perfusion', `${c.perfusion.toFixed(3)} /s`); out('radiusMm', `${c.radiusMm} mm`); out('heatKw', `${c.heatKw} kW/m³`);
+      out('temp', `${center.at(-1)!.toFixed(1)} °C`);
+      draw('now', center); draw('lo', solve({ ...c, perfusion: 0.001 }).center); draw('hi', solve({ ...c, perfusion: 0.02 }).center);
+    };
+    root.addEventListener('input', update);
+    update();
+  });
+</script>

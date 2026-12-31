@@ -27,9 +27,9 @@ const toggles = [
     <div class="tri-grid">
       <div class="tri-in">
         <label class="tri-sl"><span class="mono">Weight change, last 24 h</span><output data-out="d24">+0.5 lb</output>
-          <input type="range" name="d24" min="-6" max="6" step="0.5" value="0.5" /></label>
+          <input type="range" name="d24" aria-label="Weight change, last 24 hours, pounds" min="-6" max="6" step="0.5" value="0.5" /></label>
         <label class="tri-sl"><span class="mono">Weight change, last 7 days</span><output data-out="d7">+1 lb</output>
-          <input type="range" name="d7" min="-8" max="10" step="0.5" value="1" /></label>
+          <input type="range" name="d7" aria-label="Weight change, last 7 days, pounds" min="-8" max="10" step="0.5" value="1" /></label>
         <fieldset class="tri-fs"><legend class="mono">Breathing</legend>
           {breath.map((r) => <label class="tri-opt"><input type="radio" name={r.name} value={r.v} checked={r.on} /><span>{r.l}</span></label>)}
         </fieldset>
