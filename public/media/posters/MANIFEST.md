@@ -2,19 +2,19 @@
 
 ## Poster 1: Smarter Signals
 - Title (as printed): **Smarter Signals: Integration of LoRa-Based Communication and RF Energy Harvesting Between UAVs and IoT Ground Nodes for the AFRL SDR Challenge**
-- NOTE: this is the title on AFRL_Poster.pdf / AFRL_SDR_Poster.pptx. It is NOT "Predicting the SNR Threshold for Accurate Direction-of-Arrival Detection..." (that appears to be the Digital Commons title; the local file differs, so a later/earlier version, or the DoA topic is only the Future Work section). Confirm which poster the Digital Commons record holds before linking.
-- Venue/term: KSU Undergraduate Symposium, Fall 2025 (per task brief; the poster file itself prints no venue or date. File date Nov 2025.)
+- The KSU Digital Commons record linked below carries a different title, about the SNR threshold for direction-of-arrival detection.
+- Venue/term: KSU Undergraduate Symposium, Fall 2025
 - Digital Commons: https://digitalcommons.kennesaw.edu/undergradsymposiumksu/fall2025/fall2025/7/
 - Authors as printed: Team Bullseye: Sai Prannav Murali, Owais Ahmed, Sarani Coly, Drew Haase, Joseph Stanziano, Liam Begley, Michaella Hopfner, Oscar Rosas, Dr. Adeel Khalid, Dr. Sumit Chakravarty. Affiliation printed: Southern Polytechnic College of Engineering and Engineering Technology (SPCEET).
 - Sources: AFRL_Poster.pdf, AFRL_SDR_Poster.pptx
 
 ## Poster 2: UAV sensors
 - Title (as printed): **Evaluation of LiDAR, RGB, and Thermal Sensors for UAV Detection**
-- Venue/term: KSU Undergraduate Symposium, Spring 2026 (per task brief; not printed on the poster)
+- Venue/term: KSU Undergraduate Symposium, Spring 2026
 - Digital Commons: https://digitalcommons.kennesaw.edu/undergradsymposiumksu/spring2026/posters/8/
 - Authors as printed: Dheeraj Kondragunta, Akshat Chitta, Sai Prannav Murali, Joseph Stanziano, Owais Ahmed, Daniel Byers, & Dr. Adeel Khalid. Department of Mechanical Engineering, Kennesaw State University.
 - Sources: intruderUAS_poster.pdf, intruderUAS_poster.pptx
-- Poster results are preliminary: YOLO26s on 8,160 annotated images (92.2% train split); quantitative evaluation "ongoing". Do not present the detection scores as benchmark results.
+- Poster results are preliminary: YOLO26s on 8,160 annotated images (92.2% train split); quantitative evaluation "ongoing". The detection scores are preliminary.
 
 ## Slot picks (copies, byte-identical)
 - aero-uav-figure.png/.webp = uav-sensors-thermal-detection-palette-a (real thermal frame, YOLO26s detection "aircraft 0.75")
@@ -38,8 +38,8 @@ Skipped: KSU logos, a 734x192 latency table image (under size threshold; its con
 | smarter-signals-charging-rate-vs-distance.webp | 975x587 | 25 KB | Plot: Powercast energy-harvesting charging rate (V/min) vs distance (cm) for C1/C3 at 2.4 GHz and 0.915 GHz. | AFRL_SDR_Poster.pptx ppt/media/image2.png (original, unmodified) |
 | smarter-signals-uav-iot-system-diagram.png | 780x461 | 101 KB | UAV-IoRT systems diagram: UAV with Raspberry Pi/LoRa module, USRP-2901 ground receiver, VERT900 antenna, ground computer. | AFRL_SDR_Poster.pptx ppt/media/image4.png (original, unmodified) |
 | smarter-signals-uav-iot-system-diagram.webp | 780x461 | 18 KB | UAV-IoRT systems diagram: UAV with Raspberry Pi/LoRa module, USRP-2901 ground receiver, VERT900 antenna, ground computer. | AFRL_SDR_Poster.pptx ppt/media/image4.png (original, unmodified) |
-| smarter-signals-rf-energy-harvesting-architecture.png | 1105x491 | 142 KB | Block diagram of the RF energy-harvesting system (RF generator, matching network, rectifier, power management). Appears to be a published-literature figure; do not present as original work without checking. | AFRL_SDR_Poster.pptx ppt/media/image10.png (original, unmodified) |
-| smarter-signals-rf-energy-harvesting-architecture.webp | 1105x491 | 34 KB | Block diagram of the RF energy-harvesting system (RF generator, matching network, rectifier, power management). Appears to be a published-literature figure; do not present as original work without checking. | AFRL_SDR_Poster.pptx ppt/media/image10.png (original, unmodified) |
+| smarter-signals-rf-energy-harvesting-architecture.png | 1105x491 | 142 KB | Block diagram of the RF energy-harvesting system (RF generator, matching network, rectifier, power management). Background figure, not original work. | AFRL_SDR_Poster.pptx ppt/media/image10.png (original, unmodified) |
+| smarter-signals-rf-energy-harvesting-architecture.webp | 1105x491 | 34 KB | Block diagram of the RF energy-harvesting system (RF generator, matching network, rectifier, power management). Background figure, not original work. | AFRL_SDR_Poster.pptx ppt/media/image10.png (original, unmodified) |
 | smarter-signals-mac-flowchart-ground.png | 960x1158 | 172 KB | Ground station MAC protocol flowchart. | AFRL_SDR_Poster.pptx ppt/media/image8.png (original, unmodified) |
 | smarter-signals-mac-flowchart-ground.webp | 960x1158 | 58 KB | Ground station MAC protocol flowchart. | AFRL_SDR_Poster.pptx ppt/media/image8.png (original, unmodified) |
 | smarter-signals-mac-flowchart-uav.png | 1026x1195 | 200 KB | UAV MAC protocol flowchart. | AFRL_SDR_Poster.pptx ppt/media/image9.png (original, unmodified) |

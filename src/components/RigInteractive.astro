@@ -6,12 +6,12 @@ interface Props { prefix?: string; caption?: string; figNo?: string; }
 const { prefix = 'rig', caption, figNo } = Astro.props;
 const parts = {
   frame: ['Aluminum frame', 'A rigid 2020 profile frame holds everything still, so the only thing moving the load cells is the fish.'],
-  mount: ['3D-printed mount', 'Locates the rod and the load cells in line with the thrust. This is the part I fabricated after the print-versus-buy analysis.'],
+  mount: ['3D-printed mount', 'Locates the rod and the load cells in line with the thrust. It came out of my print-versus-buy analysis.'],
   cells: ['Load cells', 'Where thrust gets measured. The fish pulls on the rod, the load cells flex a hair, and their output changes by microvolts.'],
   fish: ['Fish robot', 'A carangiform body driven by a bistable hair-clip mechanism. Its tail snaps between two stable shapes and the rod feels the push.'],
-  tank: ['Tank', 'Still water, so the robot pushes against the rod instead of swimming away.'],
+  tank: ['Tank', 'Still water. The rod holds the robot in place, so its thrust goes into the load cells instead of moving it forward.'],
   hx: ['HX711 amplifiers', 'A 24-bit converter built for load cells. It amplifies the microvolt signal and digitizes it.'],
-  arduino: ['Arduino', 'Reads the digitized values from the HX711s and streams them out for logging. Load-cell readout: in progress.'],
+  arduino: ['Arduino', 'Will read the digitized values from the HX711s and stream them out for logging. Load-cell readout: in progress.'],
 };
 ---
 <figure data-rig data-parts={JSON.stringify(parts)}>
@@ -28,6 +28,7 @@ const parts = {
 
   document.querySelectorAll<HTMLElement>('[data-rig]').forEach((root) => {
     const svg = root.querySelector<SVGSVGElement>('svg')!;
+    svg.setAttribute('role', 'group'); // role=img would hide the part buttons from screen readers
     const callout = root.querySelector<HTMLElement>('[data-callout]')!;
     const parts: Record<string, [string, string]> = JSON.parse(root.dataset.parts!);
     const q = (n: string) => svg.querySelector<SVGGraphicsElement>(`[data-el="${n}"]`)!;

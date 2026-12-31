@@ -5,7 +5,7 @@ role: Undergraduate Researcher, Thermal-Fluids
 period: Sep 2026 to present
 order: 3
 caseStudy: tfec-window-thermography
-summary: Two papers accepted to TFEC 2027.
+summary: Heat transfer and machine learning, on windows and on tumors. Two papers accepted to TFEC 2027.
 tags: [Thermal imaging, Machine learning, Bioheat transfer]
 papers:
   - title: Quantitative Window Heat-Loss and Gain Assessment Using Infrared Thermography and Machine Learning
@@ -17,4 +17,8 @@ papers:
     position: Co-author, 3rd of 4
     status: Accepted · to be presented Mar 2027
 ---
-I helped develop and test the algorithms, and I collected the data. The window paper estimates heat loss and gain from infrared images with a proposed segmentation framework, so we don't report trained-model results. The second paper applies ML to inverse bioheat transfer, and it's about estimating tumor blood perfusion during hyperthermia. I'm co-author on both.
+I'm a co-author on two papers here. I helped develop the algorithms, test them and collect data.
+
+The window paper looks at how much heat a window loses. Its estimates use three assumed U-values, and it proposes using infrared images to separate glass, frame and wall automatically. That model hasn't been trained yet.
+
+The bioheat paper estimates blood flow in a tumor from its temperature. Blood carries heat away, so how fast a tumor warms up says something about how much is flowing through it. The team simulated 625 heating cases with the Pennes bioheat equation, then trained three kinds of model to estimate blood flow from the temperatures. It's all simulation so far, with no patient data.

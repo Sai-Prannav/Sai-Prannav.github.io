@@ -24,7 +24,7 @@ const slots = d.figureSlots;
 const lead = (i: number) => i === 0 && figs.length > 1 && figs.length % 2 === 1;
 const widgetMeta = {
   bistable: ['Why the drive snaps', 'The fish robot is driven by a bistable "hair-clip" mechanism: two stable shapes with an energy barrier between them. Drag the strip past the barrier and it snaps.'],
-  triage: ['Try the rules', "HeartBridge's real thresholds, ported to the browser. Move the sliders and the tier and its reasons update, the same way they do for a nurse."],
+  triage: ['Try the rules', "HeartBridge's real thresholds, ported to the browser. Move the sliders and the tier and its reasons update, the same way the nurse dashboard does."],
   stocksnap: ['Drag to reveal the detections', 'Left of the handle is the raw shelf photo. Right of it is the YOLO11 output, drawn by the app.'],
 } as const;
 ---
@@ -32,7 +32,7 @@ const widgetMeta = {
   <article class="wrap pt-10">
     <a href="/projects/" class="text-sm underline">All work</a>
 
-    <header class="mt-6 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+    <header class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
       <div>
         <p class="mono">{d.context} · {d.date}</p>
         <h1 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">{d.title}</h1>

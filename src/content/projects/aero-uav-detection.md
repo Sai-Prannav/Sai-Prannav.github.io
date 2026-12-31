@@ -1,15 +1,15 @@
 ---
 title: LiDAR and thermal UAV detection
-summary: A deep-learning detector for intruder drones, built on LiDAR and thermal imagery. Accepted to AIAA SciTech 2027.
+summary: Finding intruder drones in LiDAR and thermal data. The paper is accepted to AIAA SciTech 2027.
 context: AERO Lab, KSU
 date: Sep 2025 to May 2026
 order: 3
 featured: true
 kind: research
 disciplines: [Research, Software]
-role: "ML pipeline: LiDAR data processing, labeling tool, trained detection model."
+role: "LiDAR side: data processing, labeling tool and an early detection model, with Daniel Byers."
 status: Accepted, SciTech 2027
-stack: [LiDAR, Thermal imaging, Sensor fusion, Deep learning, Python]
+stack: [LiDAR, Thermal imaging, Deep learning, Python]
 posters: [uavSensors, smarterSignals, pedestrian]
 card:
   kind: image
@@ -18,39 +18,39 @@ card:
   caption: 'Left, a flight-test photo (cropped, color-graded). Right, a thermal frame with the detector''s "aircraft 0.75" box, from the poster "Evaluation of LiDAR, RGB, and Thermal Sensors for UAV Detection" (KSU Undergraduate Symposium, Spring 2026). The thermal frame is cropped and scaled only. I''m a co-author.'
 proof: [] # SciTech: add the public program listing here once it exists
 did:
-  - I co-developed the data-processing and labeling applications for the raw LiDAR data with Daniel Byers. The commits are on his account.
-  - I hand-labeled 530 LiDAR clusters with the labeling app (307 UAV, 223 non-UAV).
-  - I trained the detector.
-  - I ran the controlled flight experiments for the sensor poster, comparing LiDAR, RGB and thermal sensing across drone size, altitude and range.
+  - I built the data-processing and labeling apps for the raw LiDAR data with Daniel Byers. The commits are on his account.
+  - I hand-labeled 530 LiDAR clusters, an early dataset (307 drone, 223 not).
+  - Daniel and I trained a small neural net on those labels.
+  - I ran the flight experiments for the sensor poster, comparing LiDAR, RGB and thermal sensing across drone size, altitude and range.
 team:
-  - Other authors ran the wider project, and I'm co-author, 3rd of 6.
-  - Daniel Byers and I built the IntrUAS tooling together. The repo's commits are under his account.
-  - Owais Ahmed's the presenting author, so I won't be the one at the podium.
+  - Other authors ran the wider project.
+  - Owais Ahmed is the presenting author.
 specs:
   - { k: Task, v: 'Detecting and tracking intruder UAVs' }
   - { k: Sensors, v: 'LiDAR and thermal imagery' }
-  - { k: Method, v: 'Deep-learning detection model' }
-  - { k: Labeled data, v: '530 LiDAR clusters, hand-labeled (307 UAV / 223 non-UAV)' }
+  - { k: Labeled data, v: '530 LiDAR clusters by hand (307 drone / 223 not), an early set' }
   - { k: Venue, v: 'AIAA SciTech Forum 2027, Orlando' }
   - { k: Authorship, v: 'Co-author, 3rd of 6' }
 credits: AERO Lab, Kennesaw State University. PI Dr. Adeel Khalid.
 figures:
-  - { kind: image, src: /media/intruas/intruas-clusters.png, alt: 'IntrUAS evaluation view: raw LiDAR points on the left, clustered points with predicted UAV boxes on the right, and a predictions panel', caption: 'IntrUAS, the LiDAR labeling and evaluation tool from the SciTech work. Raw point cloud on the left, clusters and predictions on the right. The red box is a real false positive.' }
+  - { kind: image, src: /media/intruas/intruas-clusters.webp, alt: 'IntrUAS evaluation view: raw LiDAR points on the left, clustered points with predicted UAV boxes on the right, and a predictions panel', caption: 'IntrUAS, our LiDAR labeling and evaluation tool from the AERO Lab project. Raw point cloud on the left, clusters and predictions on the right. The red box is a false positive.' }
   - { kind: image, src: /media/posters/uav-sensors-lidar-point-cloud.png, alt: 'A LiDAR point cloud rendered as black rings and points on white, with a small red marker for the drone', caption: 'A LiDAR scan with the drone marked in red. From the poster "Evaluation of LiDAR, RGB, and Thermal Sensors for UAV Detection" (Spring 2026).' }
   - { kind: image, fit: cover, pos: '50% 62%', src: /media/cards/aero-drone-flight-g.webp, alt: A quadcopter drone in flight against a blue sky with clouds, caption: 'The quadcopter in a flight test, AERO Lab. Photo; cropped and color-graded.' }
 ---
 ## The problem
 
-The raw LiDAR data was unusable as recorded, and it had no labels. Dead end. I couldn't train a detector on that, so I fixed the data first, and that's where my part started.
+A LiDAR records a point cloud: thousands of dots in space, with nothing to say which ones are a drone. We couldn't interpret ours, and we couldn't train a model on it either. So before any detection could happen, somebody had to label it.
 
-## What I built
+## The labeling tool
 
-Daniel Byers and I built the tools together. The data-processing app turns the raw LiDAR into something a model can read. The labeling app lets us annotate it, and I hand-labeled 530 clusters with it. Then I trained the detection model on the result.
+It started off manual and hard, so Daniel Byers and I built features to help whoever was labeling. The tool groups nearby points into clusters and draws a box around each one. It puts the camera image, the infrared image and the point cloud side by side, which makes it much easier to tell what you're looking at. Then we made it work from the keyboard, because clicking through every cluster is slow.
 
-## The sensing side
+I hand-labeled 530 clusters, and Daniel and I trained a small neural net on them. That was an early set and an early model. The paper's LiDAR results come from a much larger dataset and a different classifier.
 
-I also ran controlled flight experiments comparing LiDAR, RGB and thermal across drone size, altitude and range. They're behind the sensor poster.
+## Flying in a messy place
+
+We flew a lot of drones, and it was hard to find a clean place to do it. So the recordings have trees and wildlife in them. I think that made the data better than if we'd collected it in a perfect, controlled spot.
 
 ## Where it stands
 
-It's accepted to AIAA SciTech Forum 2027 in Orlando this January, and Owais Ahmed presents it. I'll post the results here once he's given the talk.
+The paper is accepted to AIAA SciTech Forum 2027 in Orlando. Owais Ahmed presents it on January 12, and I'll add the results here after that.

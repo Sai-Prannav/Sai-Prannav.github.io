@@ -6,11 +6,11 @@ import { links } from '../config';
 const labs = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(labs.map(async (l) => ({ l, Content: (await render(l)).Content })));
 ---
-<Base title="Research" description="Research at four Kennesaw State labs: soft surgical robots, a fish robot, thermal-fluids and counter-UAS sensing.">
+<Base title="Research" description="Research at four Kennesaw State labs: soft surgical robots, a fish robot, thermal-fluids and counter-drone sensing.">
   <div class="wrap pt-12">
     <p class="mono">Research</p>
     <h1 class="mt-2 text-3xl sm:text-4xl font-bold">Four labs at Kennesaw State</h1>
-    <p class="mt-3 muted max-w-xl">Every paper here is accepted and not yet presented. My author position is on each one.</p>
+    <p class="mt-3 muted max-w-xl">Every paper here is accepted and not yet presented.</p>
 
     <div class="mt-10 grid gap-6">
       {rendered.map(({ l, Content }) => (

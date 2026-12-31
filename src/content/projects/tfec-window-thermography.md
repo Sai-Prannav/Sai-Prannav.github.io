@@ -1,13 +1,13 @@
 ---
-title: Window heat loss from infrared images
-summary: Estimating heat loss and gain through windows from thermal images. Accepted to TFEC 2027.
+title: Window heat loss and infrared thermography
+summary: A framework for assessing window heat loss with infrared images. Accepted to TFEC 2027.
 context: Gurupatham Lab, KSU
 date: Sep 2026 to present
 order: 4
 featured: true
 kind: research
 disciplines: [Research, Software]
-role: Developed and tested the algorithms; collected the data.
+role: Helped develop and test the algorithms.
 status: Accepted, TFEC 2027
 stack: [Infrared thermography, Heat transfer, Machine learning]
 card:
@@ -16,16 +16,16 @@ card:
   alt: Two exterior FLIR infrared views of a window, shown side by side on a neutral ground
   caption: 'Both panels of Fig. 1 from the paper: exterior FLIR thermal views of a window. Qualitative only; panels are scaled, not altered.'
 proof:
-  - { label: 'TFEC 2027 (paper accepted)', href: 'https://www.astfe.org/tfec2027/' }
+  - { label: 'TFEC 2027 conference site', href: 'https://www.astfe.org/tfec2027/' }
 figures:
   - { kind: image, ratio: '1600 / 614', src: /media/tfec/tfec-fig1-full-with-caption.webp, alt: 'Figure 1 as printed in the paper: two FLIR thermal views of a window, with the paper''s caption', caption: 'Fig. 1 as printed in the paper, with its own caption. Representative exterior FLIR screenshots, used for qualitative interpretation only. TFEC 2027 paper (preliminary framework).' }
 did:
-  - I developed and tested the algorithms.
-  - I collected the data.
+  - I helped develop the algorithms and test them.
 team:
-  - Kinza Molvi and Dr. Gurupatham are the other two authors. I'm co-author, 2nd of 3.
+  - Kinza Molvi and Dr. Gurupatham are the other two authors. I'm a co-author, 2nd of 3.
 specs:
-  - { k: Measurement, v: 'Infrared thermography of windows' }
+  - { k: Camera, v: 'FLIR E8 infrared, from outdoors' }
+  - { k: Case, v: 'One 0.5 m x 0.8 m double-pane window, 25 °C inside and -2 °C outside' }
   - { k: ML part, v: 'Proposed segmentation workflow (Mask R-CNN / Detectron2)' }
   - { k: Venue, v: 'TFEC 2027, 12th Thermal and Fluids Engineering Conference (ASTFE), Dallas' }
   - { k: Authorship, v: 'Co-author, 2nd of 3' }
@@ -33,12 +33,18 @@ credits: Gurupatham Lab, Kennesaw State University. PI Dr. Sathish Kumar Gurupat
 ---
 ## The problem
 
-An infrared camera shows a window leaking heat. Turning that picture into watts is the hard part, and it's what I worked on.
+An infrared camera shows you where a window looks warm. It doesn't tell you how many watts are going through the glass. The camera estimates surface temperature, and wind, reflections and viewing angle all change what it sees.
 
 ## The approach
 
-The paper pairs a U-value sensitivity analysis with a proposed segmentation workflow for finding the window in the image. I developed and tested the algorithms, and I collected the data.
+The paper takes one double-pane window on a winter night, 25 °C inside and -2 °C outside. There was no certified U-value for it, which is the number that says how easily heat gets through. So the paper assumes three U-values and works out the heat loss for each, using the window's size and the temperature difference. Heat loss scales directly with the U-value, so the estimate is only as good as that number.
+
+The second half is a plan for the images. The idea is to fine-tune a pretrained model (Mask R-CNN, in Detectron2) on labeled images so it can separate glass, frame and wall. With calibrated thermal files, each region would then get its own temperature.
+
+## Limits
+
+The watt figures don't come from the images, and we haven't trained a model yet. Two screenshots aren't enough to train or test a segmentation model, and the paper says so. It also lists what has to come next: the original radiometric files, more labeled windows, and an independent heat-flux measurement to check against.
 
 ## Where it stands
 
-It's accepted to TFEC 2027 in Dallas, March. I'd call it a framework paper: the ML step is proposed, and we don't claim trained-model results. The lab's second accepted paper applies ML to estimating tumor blood perfusion during hyperthermia.
+It's accepted to TFEC 2027 in Dallas, in March 2027.

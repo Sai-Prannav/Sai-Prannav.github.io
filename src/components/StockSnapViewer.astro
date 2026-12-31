@@ -10,8 +10,8 @@ interface Props { compact?: boolean; }
     <img data-el="top" src="/media/stocksnap/stocksnap-annotated.webp" alt="The same shelf with 53 YOLO11 detection boxes drawn on it" width="1400" height="1132" loading="lazy" decoding="async" />
     <div class="ss-div" data-el="div" hidden><span class="ss-knob" aria-hidden="true">&#8596;</span></div>
     <input data-el="range" class="ss-range" type="range" min="0" max="100" step="1" value="50" aria-label="Reveal detections: 0 shows all boxes, 100 shows the raw photo" hidden />
-    <span class="ss-tag ss-tag-l" aria-hidden="true">YOLO11</span>
-    <span class="ss-tag ss-tag-r" aria-hidden="true">Raw photo</span>
+    <span class="ss-tag ss-tag-l" aria-hidden="true">Raw photo</span>
+    <span class="ss-tag ss-tag-r" aria-hidden="true">YOLO11</span>
   </div>
   <div class="ss-bar">
     <p class="ss-count"><output data-el="count" data-to="53" class="font-display">53</output> <span class="mono">detected</span></p>
@@ -32,6 +32,8 @@ interface Props { compact?: boolean; }
       range.value = String(p);
       top.style.clipPath = `inset(0 0 0 ${p}%)`;
       div.style.left = `${p}%`;
+      root.querySelector<HTMLElement>('.ss-tag-l')!.hidden = p < 10;
+      root.querySelector<HTMLElement>('.ss-tag-r')!.hidden = p > 90;
       toggle.textContent = p < 50 ? 'Hide boxes' : 'Show boxes';
       toggle.setAttribute('aria-pressed', String(p < 50));
     };

@@ -57,7 +57,7 @@ const path = Astro.url.pathname;
     {progress && <div class="progress" data-progress aria-hidden="true"></div>}
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn btn-primary">Skip to content</a>
     <header class="border-b border-[var(--rule)] sticky top-0 z-40 bg-[var(--paper)]">
-      <div class="wrap flex items-center justify-between h-14 gap-3">
+      <div class="wrap flex flex-wrap items-center justify-between min-h-14 py-1 gap-x-3">
         <a href="/" class="font-display font-bold tracking-tight whitespace-nowrap text-[0.9rem] sm:text-base">{site.name}</a>
         <nav aria-label="Main" class="flex items-center gap-2.5 sm:gap-6 text-[0.8rem] sm:text-sm">
           {nav.filter((n) => n.label !== 'Resume').map((n) => (
@@ -97,10 +97,17 @@ const path = Astro.url.pathname;
         const io = new IntersectionObserver((entries) => {
           entries.forEach((e) => {
             const v = e.target as HTMLVideoElement;
-            if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else { v.pause(); }
+            v.dataset.vis = e.isIntersecting ? '1' : '';
+            if (!e.isIntersecting) v.pause();
+            else if (!v.dataset.held) { v.preload = 'auto'; v.play().catch(() => {}); }
           });
         }, { threshold: 0.25 });
-        vids.forEach((v) => io.observe(v));
+        vids.forEach((v) => {
+          // A clip the reader paused stays paused when it scrolls back into view.
+          v.addEventListener('pause', () => { if (v.dataset.vis) v.dataset.held = '1'; });
+          v.addEventListener('play', () => { delete v.dataset.held; });
+          io.observe(v);
+        });
       }
     </script>
   </body>

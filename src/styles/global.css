@@ -113,6 +113,7 @@ kbd { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); }
 /* Rig callout */
 .callout { margin-top: .6rem; border-left: 3px solid var(--accent); background: var(--surface); padding: .55rem .8rem; font-size: .88rem; line-height: 1.5; min-height: 4.4rem; }
 [data-rig] .part { cursor: pointer; outline: none; }
+@media (max-width: 639px) { [data-rig] .fig { aspect-ratio: auto !important; overflow-x: auto; } [data-rig] .fig > svg { width: 36rem; max-width: none; height: auto; } }
 [data-rig] .part:hover .hit, [data-rig] .part.on .hit { fill: rgba(228,87,46,.09); }
 [data-rig] .part.on .rs-f, [data-rig] .part.on .rs-l { stroke: #E4572E; }
 [data-rig] .part.on .rs-f { stroke-width: 2; }

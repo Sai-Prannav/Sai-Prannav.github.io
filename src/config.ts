@@ -5,10 +5,10 @@ export const site = {
   short: 'Prannav',
   url: 'https://sai-prannav.github.io',
   label: 'Mechanical Engineering · Kennesaw State · Robotics',
-  tagline: 'I build robots, and the software that runs them.',
-  sub: 'Mechanical engineering at Kennesaw State. I make soft surgical-robot joints, a thrust-test rig for a fish robot, and LiDAR and thermal drone detection.',
+  tagline: 'I build robot hardware, and I write software.',
+  sub: 'I make soft surgical-robot joints and a thrust-test rig for a fish robot, and I\'ve worked on LiDAR drone detection.',
   description:
-    'Mechanical engineering student at Kennesaw State building robots: soft surgical-robot joints, a fish-robot thrust-test rig, and LiDAR and thermal drone detection.',
+    'Mechanical engineering student at Kennesaw State working on robots: soft surgical-robot joints, a fish-robot thrust-test rig, and LiDAR drone detection.',
   location: 'Atlanta, GA',
 };
 
@@ -65,15 +65,15 @@ export const headshot = { src: '', alt: 'Sai Prannav Murali' };
 export const specStrip = [
   { n: '2', label: 'TFEC 2027 papers accepted' },
   { n: '1', label: 'AIAA SciTech 2027 paper accepted' },
-  { n: '4', label: 'research labs' },
-  { n: '3', label: 'AI/ML internships' },
+  { n: '4', label: 'research labs since Sep 2025' },
+  { n: '3', label: 'AI/ML internships (VDart, iPatti, Dimiour)' },
 ];
 
 // The short "now" block on the home page.
 export const now = [
   { label: 'AMIR Lab', text: 'Fabricating the flexible joints for the next robot revision.' },
   { label: 'DynaGence', text: 'Load-cell readout on the thrust rig: in progress.' },
-  { label: 'HeartBridge v2', text: 'Rebuilding the post-discharge agent, solo.' },
+  { label: 'HeartBridge v2', text: 'Building the next version of the post-discharge agent.' },
 ];
 
 // Labels for the links a case study can show.
@@ -100,6 +100,6 @@ export const skills = [
   },
   {
     group: 'Sensing & Data',
-    items: ['LiDAR', 'Thermal imaging', 'Sensor fusion', 'Signal processing', 'Time-series forecasting (LightGBM, LSTM)'],
+    items: ['LiDAR', 'Thermal imaging', 'Signal processing', 'Time-series forecasting (LightGBM, LSTM)'],
   },
 ];

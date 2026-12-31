@@ -18,7 +18,7 @@ card:
   kind: video
   src: /media/stocksnap/stocksnap-demo.mp4
   webm: /media/stocksnap/stocksnap-demo.webm
-  poster: /media/stocksnap/stocksnap-hero.png
+  poster: /media/stocksnap/stocksnap-hero.webp
   alt: Screen recording of a shelf photo being uploaded and counted by StockSnap
   caption: Demo recording. Upload a shelf photo, get the boxes and the count.
 specs:
@@ -33,12 +33,12 @@ figures:
 ---
 ## The problem
 
-Small shops still count stock by hand. I figured the photo of the shelf already holds the answer, so I built something that reads it.
+Small shops still count stock by hand. StockSnap counts it from a photo of the shelf.
 
 ## How it works
 
-My React and TypeScript frontend sends the photo to a FastAPI backend. YOLO11 finds the products and SQLite stores the counts. Then the app draws the boxes back over the photo, and that's the result you can drag across above.
+The React and TypeScript frontend sends the photo to a FastAPI backend. YOLO11 finds the items and SQLite stores the counts. Then the app draws the boxes back over the photo.
 
 ## What's next
 
-I'd train on shelf photos from more than one store. I'd also let a user correct a count and feed the fix back into training, because that's how I'd fix the false boxes.
+I'd train on shelf photos from more than one store. I'd also let a user correct a count and feed the fix back into training.

@@ -22,29 +22,23 @@ did:
   - I helped build the bench platform.
 team:
   - Dr. Amir and the lab set the robot's design and goals.
-  - Other lab members own the rest of the hardware-revision list.
+  - Other lab members are doing the rest of the hardware revision.
 specs:
   - { k: Robot, v: '6-DOF soft parallel robot' }
   - { k: Application, v: 'Transcatheter cardiac intervention' }
   - { k: Funding, v: NIH }
-  - { k: My work, v: 'Joint fabrication and integration, CAD for fixtures' }
-  - { k: Joints, v: '8 of 12 fabricated, 4 in progress' }
   - { k: Process, v: 'Laser cutting, heat pressing' }
   - { k: Design detail, v: Withheld until publication }
 credits: AMIR Lab, Kennesaw State University. PI Dr. Amir Ali Amiri Moghadam.
 ---
 ## The problem
 
-The last iteration got built, but its catheters weren't accurate enough to control it precisely. The next one uses a different catheter, so the hardware gets revised before the lab's next experiment.
+The next version of the robot uses a different catheter, so the hardware is being revised before the lab's next experiment.
 
 ## My part
 
-Manufacturing. The joint design carries over from the last iteration, so I'm making the joints and connecting them to the new catheter assembly. I don't need to design anything new. So far that's 8 of 12 joints, laser-cut and heat-pressed, with 4 in progress.
+Manufacturing. The joint design carries over from the last iteration, so I'm making the joints and connecting them to the new catheter assembly. So far that's 8 of 12, laser-cut and heat-pressed.
 
 ## What's shown here
 
-Nothing from the device. The design's protected until publication, so there are no images, dimensions or materials on this page.
-
-## Where it stands
-
-Eight of my twelve joints are done and four are in progress, and the lab's next experiment waits on the revised hardware.
+Nothing from the device. The design is private until publication, so there are no images, dimensions or materials on this page.

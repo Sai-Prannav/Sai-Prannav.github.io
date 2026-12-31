@@ -1,11 +1,11 @@
 ---
 lab: AERO Lab
 pi: Dr. Adeel Khalid
-role: Undergraduate Researcher, Counter-UAS Sensing
+role: Undergraduate Researcher, Counter-UAS Perception
 period: Sep 2025 to May 2026
 order: 4
 caseStudy: aero-uav-detection
-summary: Counter-drone sensing. I owned the ML on the SciTech paper.
+summary: Counter-drone sensing. I worked on the LiDAR data, the labeling tool and an early detection model.
 tags: [LiDAR, Thermal imaging, Deep learning]
 papers:
   - title: Multi-Modal Intruder UAV Detection and Tracking Using LiDAR and Thermal Imagery with Deep Learning
@@ -26,6 +26,6 @@ posters:
     when: Fall 2025
     link: pedestrian
 ---
-The raw LiDAR data for the SciTech paper was unusable and unlabeled, so I built a data-processing app and a labeling app, then trained the detection model. That's the ML half of the paper, and it's mine. Owais Ahmed presents it, and I'm co-author.
+We had LiDAR point clouds of drones and no way to train on them. Daniel Byers and I built a data-processing app and a labeling app. I hand-labeled 530 clusters, and we trained an early model on them. I'm a co-author on the SciTech paper that came out of the project, and Owais Ahmed presents it in January.
 
-I'm also on the signals poster. It predicts the SNR threshold for reliable direction-of-arrival estimation in UAV links, using random matrix theory, and it's validated on LoRa, USRP and Raspberry Pi hardware. For the sensor poster I ran controlled flight experiments comparing LiDAR, RGB and thermal detection across drone size, altitude and range.
+For the sensor poster I ran flights comparing LiDAR, RGB and thermal detection across drone size, altitude and range. The signals poster is a different problem: how weak can a UAV's radio link get before you can't tell which direction it's coming from? It uses random matrix theory, and it's validated on LoRa, USRP and Raspberry Pi hardware.

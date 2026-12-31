@@ -27,7 +27,7 @@ const file = src.split('/').pop();
 <div class:list={['fig', (fit ? fit === 'contain' : contain) && 'fig-contain']} style={`aspect-ratio:${ratio}`}>
   {ok && kind === 'image' && <img src={src} alt={alt} style={pos ? `object-position:${pos}` : undefined} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
   {ok && kind === 'video' && (
-    <video muted loop playsinline preload="none" data-loop poster={okPoster ? poster : undefined} aria-label={alt}>
+    <video muted loop controls={eager} playsinline preload="none" data-loop poster={okPoster ? poster : undefined} aria-label={alt}>
       {okWebm && <source src={webm} type="video/webm" />}
       <source src={src} type="video/mp4" />
     </video>

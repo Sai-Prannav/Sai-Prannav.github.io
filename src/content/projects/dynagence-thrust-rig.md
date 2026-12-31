@@ -1,13 +1,13 @@
 ---
 title: Thrust-test rig for a bistable fish robot
-summary: A 3D-printed rig that measures how hard a bistable fish robot pushes through water.
+summary: A 3D-printed rig built to measure how hard a bistable fish robot pushes through water.
 context: DynaGence Lab, KSU
 date: May 2026 to present
 order: 1
 featured: true
 kind: hardware
 disciplines: [Hardware, Research]
-role: Print-vs-buy analysis, assembly of ~15 3D-printed parts, load-cell wiring.
+role: Print-versus-buy analysis, assembly of ~15 3D-printed parts, load-cell wiring.
 status: Readout in progress
 statusWaiting: true
 stack: [3D printing, Aluminum profile, Load cells, HX711, Arduino]
@@ -27,7 +27,7 @@ widgets: [bistable]
 did:
   - I ran the print-versus-buy analysis for the rig parts.
   - I built and assembled the rig from about 15 3D-printed parts, and finished it in September 2026.
-  - I'm wiring the load cells, HX711 amplifiers and Arduino into the measurement chain. That's what I'm on now.
+  - I've wired in the load cells, HX711 amplifiers and Arduino, and I'm working on getting a reading.
 team:
   - The lab designs the fish robot and its bistable drive.
   - A lab member coordinating the fish-tank setup gave me the load-cell job.
@@ -42,7 +42,7 @@ credits: DynaGence Lab, Kennesaw State University. PI Dr. Md Raf E Ul Shougat.
 ---
 ## The problem
 
-Thrust is a small force in a wet, fiddly setup. To measure it, I needed a fixture that holds a swimming robot still and a sensor chain that can read what it pulls.
+The thrust is small and the setup is wet. To measure it, I needed a fixture that holds a swimming robot still and a sensor chain that can read what it pulls.
 
 ## The rig
 
@@ -50,8 +50,8 @@ I ran the print-versus-buy analysis, then built and assembled the mount and rig,
 
 ## The measurement chain
 
-Two load cells turn that pull into a tiny voltage. HX711 amplifiers boost and digitize it, and an Arduino reads it out. Hover or tap a part in the drawing and you'll see what it does. That's the chain I'm wiring up now.
+Two load cells turn that pull into a tiny voltage. HX711 amplifiers boost and digitize it, and an Arduino reads it out.
 
 ## Where it stands
 
-Load-cell readout: in progress, servo side next. The v1 rig's been converted into this setup. The drawing shows the signal chain, and the photos below are the real bench.
+The v1 rig has been converted into this setup. The load cells are wired but not reading yet, and the servo side comes after that. The photos below are the real bench.

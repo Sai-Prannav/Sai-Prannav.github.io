@@ -8,7 +8,7 @@ const E = (x: number) => A * (x * x - 1) ** 2;
 const X = (x: number) => 180 + x * 95;
 const Y = (e: number) => 215 - e * 72;
 const curve = Array.from({ length: 65 }, (_, i) => { const x = -1.6 + (i * 3.2) / 64; return `${X(x).toFixed(1)},${Y(E(x)).toFixed(1)}`; }).join(' ');
-const strip = (u: number) => Array.from({ length: 41 }, (_, i) => { const s = i / 40; return `${(44 + 272 * s).toFixed(1)},${(160 - u * 70 * 0.5 * (1 - Math.cos(2 * Math.PI * s))).toFixed(1)}`; }).join(' ');
+const strip = (u: number) => Array.from({ length: 41 }, (_, i) => { const s = i / 40; return `${(44 + 272 * s).toFixed(1)},${(160 - u * 70 * Math.sin(Math.PI * s)).toFixed(1)}`; }).join(' ');
 ---
 <figure data-bistable data-a={A} class:list={[compact && 'bi-compact']}>
   <div class="bi-grid">
@@ -63,6 +63,7 @@ const strip = (u: number) => Array.from({ length: 41 }, (_, i) => { const s = i 
     const a = Number(root.dataset.a) || 1;
     const q = <T extends Element>(n: string) => root.querySelector<T>(`[data-el="${n}"]`)!;
     const sSvg = q<SVGSVGElement>('strip-svg');
+    sSvg.setAttribute('role', 'group'); // role=img would hide the slider from screen readers
     const strip = q<SVGPolylineElement>('strip'), handle = q<SVGGElement>('handle'), ball = q<SVGCircleElement>('ball');
     const read = q<HTMLElement>('read');
     const compact = root.classList.contains('bi-compact');
@@ -82,7 +83,7 @@ const strip = (u: number) => Array.from({ length: 41 }, (_, i) => { const s = i 
 
     const render = () => {
       const pts: string[] = [];
-      for (let i = 0; i <= 40; i++) { const s = i / 40; pts.push(`${(44 + 272 * s).toFixed(1)},${(160 - u * H * 0.5 * (1 - Math.cos(2 * Math.PI * s))).toFixed(1)}`); }
+      for (let i = 0; i <= 40; i++) { const s = i / 40; pts.push(`${(44 + 272 * s).toFixed(1)},${(160 - u * H * Math.sin(Math.PI * s)).toFixed(1)}`); }
       strip.setAttribute('points', pts.join(' '));
       handle.setAttribute('transform', `translate(180 ${(160 - u * H).toFixed(1)})`);
       ball.setAttribute('cx', ex(u).toFixed(1)); ball.setAttribute('cy', (ey(E(u)) - 8).toFixed(1));
